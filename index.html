@@ -278,29 +278,39 @@
   });
   const go = a => { location.href = a.href; };
 
-  // ---- first-visit animation: type the first command, then show the rest at once
-  const first = $('.step .cmd');
-  const firstLine = first.closest('.step');
-  const firstText = first.textContent;
+  // ---- first-visit animation: type each command at the same pace; a command's
+  // output appears the moment its typing ends (as if Enter was pressed)
+  const steps = [...document.querySelectorAll('.step')];
+  const cmds = [...document.querySelectorAll('.step .cmd')];
+  const texts = cmds.map(c => c.textContent);
   let done = !root.classList.contains('js');   // reduced motion / seen this session
 
   function finish() {
     if (done) return;
     done = true;
-    first.textContent = firstText;
-    firstLine.classList.remove('typing');
-    root.classList.remove('js');               // everything else appears together
+    cmds.forEach((c, i) => { c.textContent = texts[i]; c.closest('.step').classList.remove('typing'); });
+    root.classList.remove('js');               // whatever is left appears together
   }
 
   if (!done) {
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     (async () => {
-      firstLine.classList.add('on', 'typing');
-      first.textContent = '';
-      for (const ch of firstText) {            // for..of = code points, CJK-safe
+      for (let n = 0; n < cmds.length; n++) {
+        const line = cmds[n].closest('.step');
+        for (const s of steps) {               // output of the previous command
+          if (s === line) break;
+          s.classList.add('on');
+        }
+        if (n > 0) await sleep(240);           // beat before the next command
         if (done) return;
-        first.textContent += ch;
-        await sleep(55);
+        line.classList.add('on', 'typing');
+        cmds[n].textContent = '';
+        for (const ch of texts[n]) {           // for..of = code points, CJK-safe
+          if (done) return;
+          cmds[n].textContent += ch;
+          await sleep(55);
+        }
+        line.classList.remove('typing');
       }
       finish();
     })();
