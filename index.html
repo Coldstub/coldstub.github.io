@@ -130,12 +130,9 @@
   .err { color: var(--error); }
 
   /* links: one per line, bracket text is the visual language */
-  .links { list-style: none; padding: 0; }
-  .links li {
-    display: grid;
-    grid-template-columns: 2ch 13ch 1fr;
-    column-gap: 1ch;
-  }
+  /* each line is plain text: column gaps are real spaces, so copy/paste keeps them */
+  .links { list-style: none; padding: 0; margin: 0; }
+  .links li { white-space: pre; }
   .links .k, .links .desc { color: var(--muted); }
 
   a, a:visited { color: var(--link); text-decoration: none; }
@@ -143,15 +140,26 @@
   a:focus-visible { outline: 1px dashed var(--link); outline-offset: 2px; }
 
   /* shell output */
-  .cols {
-    display: grid;
-    grid-template-columns: 16ch 1fr;
-    column-gap: 1ch;
+  .cols .row { padding-left: 16ch; text-indent: -16ch; }   /* wrapped text hangs at col 16 */
+  .cols .c { color: var(--command); white-space: pre; }
+  .cols .d { color: var(--muted); }
+  .ls { white-space: pre-wrap; }
+  .echo, .stdout { white-space: pre-wrap; word-break: break-all; }
+  .stdout { color: var(--output); }
+
+  /* cat reading stdin: block stays open (no gap) and the prompt is hidden */
+  .history > .out.stdin { margin-bottom: 0; }
+  .prompt-line.stdin .ps { display: none; }
+  .eof {
+    display: none;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    color: var(--link);
+    background: none;
+    cursor: pointer;
   }
-  .cols > :nth-child(odd) { color: var(--command); }
-  .cols > :nth-child(even) { color: var(--muted); }
-  .ls { display: flex; flex-wrap: wrap; column-gap: 2ch; }
-  .echo { white-space: pre-wrap; word-break: break-all; }
+  @media (hover: none) { .bar.stdin .eof { display: inline; } }
 
   /* hint: keyboard vs touch */
   .hint-touch { display: none; }
@@ -222,10 +230,9 @@
   }
   @media (max-width: 479px) {
     .bar .r { display: none; }
-    .links li { grid-template-columns: 2ch 1fr; }
     .links .desc { display: none; }
-    .cols { grid-template-columns: 1fr; }
-    .cols > :nth-child(even) { margin-bottom: 0.4em; }
+    .cols .row { padding-left: 0; text-indent: 0; margin-bottom: 0.4em; }
+    .cols .c { display: block; }
   }
 </style>
 </head>
@@ -241,11 +248,12 @@
 
   <p class="step"><span class="ps">coldstub@lab<span class="path">:~$</span></span> <span class="cmd">cat links.txt</span></p>
   <ul class="out links">
-    <li class="step"><span class="k">1</span><a href="https://github.com/coldstub" data-key="1" rel="me noopener">[github]</a><span class="desc">code</span></li>
-    <li class="step"><span class="k">2</span><a href="https://t.me/ripwned" data-key="2" rel="me noopener">[telegram]</a><span class="desc">channel · ripwned</span></li>
-    <li class="step"><span class="k">3</span><a href="https://soundcloud.com/ripbny" data-key="3" rel="me noopener">[soundcloud]</a><span class="desc">ripbny</span></li>
-    <li class="step"><span class="k">4</span><a href="https://discord.com/users/1574971631200243784" data-key="4" rel="me noopener">[discord]</a><span class="desc">personal</span></li>
-    <li class="step"><span class="k">5</span><a href="https://t.me/imwfso" data-key="5" rel="me noopener">[contact]</a><span class="desc">telegram · @imwfso</span></li>
+    <!-- plain-text columns: pad so descriptions start at column 17 -->
+    <li class="step"><span class="k">1  </span><a href="https://github.com/coldstub" data-key="1" rel="me noopener">[github]</a><span class="desc">      code</span></li>
+    <li class="step"><span class="k">2  </span><a href="https://t.me/ripwned" data-key="2" rel="me noopener">[telegram]</a><span class="desc">    channel · ripwned</span></li>
+    <li class="step"><span class="k">3  </span><a href="https://soundcloud.com/ripbny" data-key="3" rel="me noopener">[soundcloud]</a><span class="desc">  ripbny</span></li>
+    <li class="step"><span class="k">4  </span><a href="https://discord.com/users/1574971631200243784" data-key="4" rel="me noopener">[discord]</a><span class="desc">     personal</span></li>
+    <li class="step"><span class="k">5  </span><a href="https://t.me/imwfso" data-key="5" rel="me noopener">[contact]</a><span class="desc">     telegram · @imwfso</span></li>
   </ul>
 
   <p class="out step muted">
@@ -254,11 +262,11 @@
 
   <div class="history" id="history" aria-live="polite"></div>
 
-  <p class="step prompt-line"><span class="ps">coldstub@lab<span class="path">:~$</span></span> <span class="line" aria-hidden="true"><span class="b"></span><span class="cursor"> </span><span class="a"></span></span><input id="sh" type="text" aria-label="shell: type help for commands" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" hidden></p>
+  <p class="step prompt-line"><span class="ps">coldstub@lab<span class="path">:~$</span> </span><span class="line" aria-hidden="true"><span class="b"></span><span class="cursor"> </span><span class="a"></span></span><input id="sh" type="text" aria-label="shell: type help for commands" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" hidden></p>
 </main>
 
 <footer class="bar" aria-hidden="true">
-  <span class="mode">-- NORMAL --</span>
+  <span><span class="mode">-- NORMAL --</span> <button class="eof" type="button" tabindex="-1">[^D]</button></span>
   <span class="mid">links.txt · utf-8 · unix</span>
   <span class="r">ln 1, col 1</span>
 </footer>
@@ -323,7 +331,9 @@
   const cursor = line.querySelector('.cursor');
   const after = line.querySelector('.a');
   const history = $('#history');
+  const bar = $('.bar');
   const mode = $('.bar .mode');
+  const mid = $('.bar .mid');
   const pos = $('.bar .r');
   const psTpl = $('.step .ps');
   const past = [];
@@ -369,29 +379,83 @@
     return d;
   }
 
+  // files `cat` can read; each call returns fresh nodes
+  const files = {
+    'links.txt': () => {
+      const ul = $('.links').cloneNode(true);   // single source: the first screen
+      ul.className = 'links';
+      ul.querySelectorAll('.step').forEach(li => li.classList.remove('step'));
+      return ul;
+    },
+  };
+
   const help = [
     ['help', 'this list'],
     ['ls', 'list links'],
+    ['cat [file]', 'print a file · cat links.txt; no file: echo input'],
     ['open <name|n>', 'open a link · open github, open 2'],
     ['whoami', 'who is this'],
     ['clear', 'clear the screen'],
   ];
 
+  const stderr = text => el('div', 'err', text);
+  const plain = (cls, text) => el('div', cls, text || ' ');   // empty line stays one line tall
+
+  // ---- cat with no file: read stdin until ^D (end) or ^C (cancel)
+  let stdin = null;                            // the open block while cat is reading
+  const midText = mid.textContent;
+  function openStdin() {
+    stdin = out();
+    stdin.classList.add('stdin');
+  }
+  function startStdin() {
+    openStdin();
+    line.classList.add('stdin');
+    bar.classList.add('stdin');
+    mode.textContent = '-- STDIN --';
+    mid.textContent = 'cat · ^D end · ^C cancel';
+  }
+  function feed(text) {                        // terminal echo, then what cat writes to stdout
+    stdin.append(plain('echo', text), plain('stdout', text));
+  }
+  function endStdin(trailer) {
+    if (!stdin) return;
+    if (trailer) stdin.append(plain('echo', trailer));
+    stdin.classList.remove('stdin');
+    stdin = null;
+    line.classList.remove('stdin');
+    bar.classList.remove('stdin');
+    mid.textContent = midText;
+    mode.textContent = document.activeElement === input ? '-- INSERT --' : '-- NORMAL --';
+  }
+
   const commands = {
     help() {
       const g = el('div', 'cols');
-      help.forEach(([c, d]) => g.append(el('span', null, c), el('span', null, d)));
+      help.forEach(([c, d]) => {
+        const row = el('div', 'row');
+        row.append(el('span', 'c', c.padEnd(15) + ' '), el('span', 'd', d));
+        g.append(row);
+      });
       out(g);
     },
     ls() {
       const d = out();
       d.classList.add('ls');
-      names.forEach(a => d.append(linkTo(a)));
+      names.forEach(a => d.append(linkTo(a), '  '));
+    },
+    cat(arg) {
+      if (!arg) { startStdin(); return; }
+      const d = out();
+      for (const f of arg.split(/\s+/)) {
+        const read = files[f];
+        d.append(read ? read() : stderr(`cat: ${f}: No such file or directory`));
+      }
     },
     open(arg) {
-      if (!arg) { out(el('span', 'err', 'usage: open <name|n>')); return; }
+      if (!arg) { out(stderr('usage: open <name|n>')); return; }
       const a = keys.get(arg) || names.get(arg.replace(/[\[\]]/g, '').toLowerCase());
-      if (!a) { out(el('span', 'err', `open: ${arg}: no such link`), el('br'), el('span', 'muted', '# try ls')); return; }
+      if (!a) { out(stderr('No such site or link.')); return; }
       out(el('span', 'muted', `opening ${a.href} …`));
       setTimeout(() => go(a), 150);
     },
@@ -407,42 +471,62 @@
     const [cmd, ...args] = text.split(/\s+/);
     const fn = commands[cmd.toLowerCase()];
     if (fn) fn(args.join(' '));
-    else out(el('span', 'err', `${cmd}: command not found`), el('br'), el('span', 'muted', '# type help'));
+    else out(stderr(`${cmd}: command not found`), el('div', 'muted', '# type help'));
   }
 
   function complete() {
     const v = input.value;
-    const m = v.match(/^(\s*open\s+)(\S*)$/i);
-    const pool = m ? [...names.keys()] : Object.keys(commands);
-    const stem = (m ? m[2] : v.trim()).toLowerCase();
+    const m = v.match(/^(\s*(open|cat)\s+)(\S*)$/i);
+    const pool = !m ? Object.keys(commands)
+      : m[2].toLowerCase() === 'cat' ? Object.keys(files) : [...names.keys()];
+    const stem = (m ? m[3] : v.trim()).toLowerCase();
     const hits = pool.filter(p => p.startsWith(stem));
     if (hits.length === 1) input.value = (m ? m[1] : '') + hits[0] + (m ? '' : ' ');
     else if (hits.length > 1 && stem) { echo(v); out(el('span', 'muted', hits.join('  '))); }
   }
 
+  function eof() {                             // ^D: flush a partial line, then end
+    if (input.value) feed(input.value);
+    input.value = '';
+    endStdin();
+  }
+  $('.bar .eof').addEventListener('click', () => {
+    if (!stdin) return;
+    eof();
+    render();
+    input.focus();
+  });
+
   input.addEventListener('keydown', e => {
     finish();
+    const ctrl = e.ctrlKey && !e.altKey && !e.metaKey;
+    const k = e.key.toLowerCase();
     if (e.key === 'Enter') {
       e.preventDefault();
-      run(input.value);
+      if (stdin) feed(input.value);
+      else { run(input.value); hi = past.length; }
       input.value = '';
-      hi = past.length;
-    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    } else if (stdin && ctrl && k === 'd') {
+      e.preventDefault();
+      eof();
+    } else if (!stdin && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
       e.preventDefault();
       hi = Math.max(0, Math.min(past.length, hi + (e.key === 'ArrowUp' ? -1 : 1)));
       input.value = past[hi] ?? '';
       input.setSelectionRange(input.value.length, input.value.length);
-    } else if (e.key === 'Tab' && input.value.trim()) {
+    } else if (!stdin && e.key === 'Tab' && input.value.trim()) {
       e.preventDefault();
       complete();
-    } else if (e.ctrlKey && e.key === 'c') {
+    } else if (ctrl && k === 'c') {
       if (input.selectionStart !== input.selectionEnd) return;   // allow copy
       e.preventDefault();
-      echo(input.value + '^C');
+      if (stdin) endStdin(input.value + '^C');
+      else echo(input.value + '^C');
       input.value = '';
-    } else if (e.ctrlKey && e.key === 'l') {
+    } else if (ctrl && k === 'l') {
       e.preventDefault();
       commands.clear();
+      if (stdin) openStdin();
     } else if (e.key === 'Escape') {
       input.blur();
       return;
@@ -459,20 +543,18 @@
   document.addEventListener('selectionchange', () => { if (document.activeElement === input) render(); });
   input.addEventListener('focus', () => {
     finish();
-    mode.textContent = '-- INSERT --';
-    mode.classList.add('insert');
+    mode.textContent = stdin ? '-- STDIN --' : '-- INSERT --';
     render();
   });
   input.addEventListener('blur', () => {
-    mode.textContent = '-- NORMAL --';
-    mode.classList.remove('insert');
+    mode.textContent = stdin ? '-- STDIN --' : '-- NORMAL --';
   });
 
   // ---- global keys --------------------------------------------------------
   addEventListener('keydown', e => {
     if (e.target === input) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    const a = keys.get(e.key);
+    const a = !stdin && keys.get(e.key);       // while cat reads, digits are input
     if (a) { go(a); return; }
     finish();                                    // any other key: finish the animation
     if (e.key.length === 1 && e.key !== ' ') input.focus();   // the keystroke lands in the shell
