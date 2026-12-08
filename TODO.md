@@ -7,6 +7,7 @@
 - 2026-11-27 — art.webp from Coldstub-Blog art.png (1000px grayscale, 44 KB), replaces the background lines (≥1100px, right of text, fades left/bottom); kana in IBM Plex Sans JP (2 KB subset); OG image re-rendered with art. Resume: blog link.
 - 2026-11-29 — intro types both commands at 55 ms/char (`whoami` → output → 240 ms → `cat links.txt` → links); links visible at ~1.4 s (1 s rule dropped by choice). Phone + runtime event tests passed. Resume: blog link.
 - 2026-11-29 — shell: `cat [file]` (links.txt; missing file → stderr `cat: x: No such file or directory`; no file → reads stdin, echo + stdout per line, ^D ends / ^C cancels, tappable [^D] on touch); `open` errors → `No such site or link.` / usage; help, links and ls copy/paste as aligned plain text (no CSS grid). 0002 patch file deleted. Resume: blog link.
+- 2026-12-08 — character art set aside: `.art` layer and `--art-opacity` removed from `index.html`, art removed from `og.html`, `og.png` re-rendered without it. `art.webp` stays in the repo, unreferenced. Blog is live at https://ripwned.rip. Resume: blog link.
 
 ## Now (MVP)
 

@@ -9,8 +9,8 @@ Single-file link page. No build step, no dependencies.
 - font: IBM Plex Mono, self-hosted latin subset `fonts/` (OFL). Japanese (`:lang(ja)`) uses
   IBM Plex Sans JP, subset to the name's kana ふゆのりつ only — if the Japanese text changes,
   re-fetch the subset (Google Fonts css2 `&text=`) and update `unicode-range`.
-- background art: `art.webp` — any grayscale image on an opaque black background (no transparency).
-  Strength: `--art-opacity`. Only loaded at ≥1100px. Source: Coldstub-Blog `art.png`.
+- background art: none. `art.webp` (from Coldstub-Blog `art.png`) is kept in the repo but is not
+  referenced by `index.html` or `og.html`. To bring it back, restore the `.art` layer from git history.
 - shell commands: `index.html` → `commands` in the script
 - OG image: edit `og.html`, then re-render `og.png`:
 

@@ -7,15 +7,6 @@
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0d1511; }
   body { position: relative; color: #c5d5cb; font: 34px/1.6 "IBM Plex Mono", "JetBrains Mono", Consolas, monospace; }
   :lang(ja) { font-family: "IBM Plex Sans JP", "Sarasa Mono J", "Maple Mono", "MS Gothic", "IBM Plex Mono", monospace; }
-  .art {
-    position: absolute; right: -40px; bottom: 56px; width: 400px; height: 400px;
-    background: url("art.webp") center / cover no-repeat;
-    filter: brightness(0.85); mix-blend-mode: lighten; opacity: 0.5;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 40%), linear-gradient(to top, transparent, #000 25%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, #000 40%), linear-gradient(to top, transparent, #000 25%);
-    mask-composite: intersect;
-  }
   .t { position: absolute; left: 96px; top: 96px; }
   .t p { margin: 0; }
   .ps { color: #42f58d; text-shadow: 0 0 0.5em rgb(66 245 141 / 0.3); }
@@ -28,7 +19,6 @@
   .bar .mode { color: #1eff5a; }
 </style></head>
 <body>
-<div class="art"></div>
 <div class="t">
   <p><span class="ps">coldstub@lab<span class="path">:~$</span></span> <span class="cmd">whoami</span></p>
   <p class="name"><span lang="ja">ふゆの りつ</span> / Fuyuno Ritsu</p>

@@ -65,7 +65,6 @@
     --accent:  #1eff5a;   /* cursor, mode label */
     --border:  #263c30;
     --glow: 0 0 0.5em rgb(66 245 141 / 0.3);
-    --art-opacity: 0.5;
 
     --font: "IBM Plex Mono", "JetBrains Mono", "Cascadia Code",
             "Sarasa Mono SC", "Maple Mono", ui-monospace, monospace;
@@ -90,34 +89,6 @@
   :lang(ja) { font-family: "IBM Plex Sans JP", "Sarasa Mono J", "Maple Mono", var(--font); }
 
   ::selection { background: var(--link); color: var(--bg); }
-
-  /* character layer: grayscale-on-black art kept neutral (no tint);
-     lighten-blended so its black field disappears into --bg.
-     The square never starts left of the text column (pad-x + 46rem + 2rem) and
-     its left/bottom edges fade out. CSS background = not downloaded below 1100px. */
-  .art { display: none; }
-  @media (min-width: 1100px) {
-    .art {
-      display: block;
-      position: fixed;
-      right: 0;
-      bottom: var(--bar-h);
-      z-index: 0;
-      height: min(calc(100svh - var(--bar-h)), calc(100vw - var(--pad-x) - 48rem));
-      aspect-ratio: 1;
-      pointer-events: none;
-      background: url("art.webp") center / cover no-repeat;
-      filter: brightness(0.85);
-      mix-blend-mode: lighten;
-      opacity: var(--art-opacity);
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 40%),
-                          linear-gradient(to top, transparent, #000 25%);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(to right, transparent, #000 40%),
-                  linear-gradient(to top, transparent, #000 25%);
-      mask-composite: intersect;
-    }
-  }
 
   .term { position: relative; z-index: 1; max-width: 46rem; }
   .term > *, .history > * { margin: 0; }
@@ -237,8 +208,6 @@
 </style>
 </head>
 <body>
-<div class="art" aria-hidden="true"></div>
-
 <main class="term">
   <p class="step"><span class="ps">coldstub@lab<span class="path">:~$</span></span> <span class="cmd">whoami</span></p>
   <p class="out step" id="whoami">
