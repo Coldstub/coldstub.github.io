@@ -9,12 +9,13 @@
 - 2026-11-29 — shell: `cat [file]` (links.txt; missing file → stderr `cat: x: No such file or directory`; no file → reads stdin, echo + stdout per line, ^D ends / ^C cancels, tappable [^D] on touch); `open` errors → `No such site or link.` / usage; help, links and ls copy/paste as aligned plain text (no CSS grid). 0002 patch file deleted. Resume: blog link.
 - 2026-12-08 — character art set aside: `.art` layer and `--art-opacity` removed from `index.html`, art removed from `og.html`, `og.png` re-rendered without it. `art.webp` stays in the repo, unreferenced. Blog is live at https://ripwned.rip. Resume: blog link.
 - 2026-12-08 — [blog] back as entry 1 → https://ripwned.rip/ ("writeups, notes · ripwned.rip"); other links renumbered 2–6; hint now "press 1–6"; help example is `open blog`; `[blog]` added to `og.html` and `og.png` re-rendered. Checked at 1280 and 320: columns aligned, `ls` lists blog, no horizontal scroll. Resume: backlog.
+- 2026-12-09 — page reworked from personal intro into the ripwned Brain: `ripwned@lab`, window bar "ripwned.link — brain", `whoami` = ripwned / knowledge hub, new `cat manifesto.txt` step (also a shell file), links = research · github · telegram · discord · maintainer (1–5; soundcloud dropped, [contact] → [maintainer] @coldstub → t.me/imwfso); OG image re-rendered. Intro now types 3 commands (~2.5 s to links). Resume: backlog.
 
 ## Now (MVP)
 
 - [x] add [blog] back once the blog is live (removed rather than left as a dead `#` link), then renumber the 1–N shortcuts and the hint text — https://ripwned.rip/, shortcuts 1–6
-- [x] fill real hrefs: github, telegram (t.me/ripwned), soundcloud (ripbny), contact (t.me/imwfso)
-- [x] deploy to GitHub Pages — live at https://coldstub.github.io/
+- [x] fill real hrefs: github, telegram (t.me/ripwned), discord, maintainer (t.me/imwfso)
+- [x] deploy to GitHub Pages — live at https://ripwned.link/
 - [x] test: phone on 4G, every link opens
 - [x] test: JS disabled, links still visible
 

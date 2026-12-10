@@ -3,28 +3,30 @@
 <!-- source for og.png (1200×630): render this page at 1200×630 and screenshot it -->
 <style>
   @font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); }
-  @font-face { font-family: "IBM Plex Sans JP"; font-weight: 400; src: url("fonts/ibm-plex-sans-jp-400-kana.woff2") format("woff2"); unicode-range: U+3064, U+306E, U+3075, U+3086, U+308A; }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0d1511; }
   body { position: relative; color: #c5d5cb; font: 34px/1.6 "IBM Plex Mono", "JetBrains Mono", Consolas, monospace; }
-  :lang(ja) { font-family: "IBM Plex Sans JP", "Sarasa Mono J", "Maple Mono", "MS Gothic", "IBM Plex Mono", monospace; }
-  .t { position: absolute; left: 96px; top: 96px; }
+  .top { position: absolute; left: 96px; right: 96px; top: 0; height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-bottom: 1px solid #263c30; color: #829c8c; font-size: 22px; }
+  .dots { display: flex; gap: 12px; } .dots i { width: 16px; height: 16px; border-radius: 50%; background: #3a5244; }
+  .t { position: absolute; left: 96px; top: 112px; }
   .t p { margin: 0; }
   .ps { color: #42f58d; text-shadow: 0 0 0.5em rgb(66 245 141 / 0.3); }
   .path, .m { color: #829c8c; text-shadow: none; }
   .cmd { color: #e0ebe4; }
-  .name { font-size: 50px; line-height: 1.4; margin: 8px 0 0 !important; color: #e0ebe4; }
+  .name { font-size: 56px; line-height: 1.35; margin: 6px 0 2px !important; color: #e0ebe4; }
   .l { color: #7fe8d4; }
   .cur { display: inline-block; width: 0.6em; height: 1.1em; background: #1eff5a; vertical-align: text-bottom; }
   .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 96px; border-top: 1px solid #263c30; color: #829c8c; font-size: 24px; }
   .bar .mode { color: #1eff5a; }
 </style></head>
 <body>
+<div class="top"><span class="dots"><i></i><i></i><i></i></span><span>ripwned.link — brain</span><span></span></div>
 <div class="t">
-  <p><span class="ps">coldstub@lab<span class="path">:~$</span></span> <span class="cmd">whoami</span></p>
-  <p class="name"><span lang="ja">ふゆの りつ</span> / Fuyuno Ritsu</p>
-  <p class="m">reverse engineer · security researcher</p>
-  <p style="margin-top:28px" class="l">[blog] [github] [telegram] [soundcloud] [discord]</p>
-  <p style="margin-top:20px"><span class="ps">coldstub@lab<span class="path">:~$</span></span> <span class="cur"></span></p>
+  <p><span class="ps">ripwned@lab<span class="path">:~$</span></span> <span class="cmd">whoami</span></p>
+  <p class="name">ripwned</p>
+  <p class="m">an independent technical knowledge hub.</p>
+  <p class="m">reverse engineering · systems · security</p>
+  <p style="margin-top:24px" class="l">[research] [github] [telegram] [discord]</p>
+  <p style="margin-top:16px"><span class="ps">ripwned@lab<span class="path">:~$</span></span> <span class="cur"></span></p>
 </div>
 <div class="bar"><span class="mode">-- NORMAL --</span><span>ripwned.link</span></div>
 </body></html>

@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>coldstub</title>
-<meta name="description" content="coldstub / ふゆの りつ (Fuyuno Ritsu) — reverse engineer, security researcher.">
+<title>ripwned.link — brain</title>
+<meta name="description" content="ripwned — an independent technical knowledge hub: reverse engineering, systems, security. Research and write-ups at ripwned.rip.">
 <meta name="theme-color" content="#0d1511">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="coldstub">
-<meta property="og:title" content="coldstub">
-<meta property="og:description" content="reverse engineer · security researcher">
+<meta property="og:site_name" content="ripwned.link">
+<meta property="og:title" content="ripwned">
+<meta property="og:description" content="an independent technical knowledge hub · reverse engineering · systems · security">
 <meta property="og:url" content="https://ripwned.link/">
 <meta property="og:image" content="https://ripwned.link/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="coldstub@lab:~$ whoami — ふゆの りつ / Fuyuno Ritsu">
+<meta property="og:image:alt" content="ripwned@lab:~$ whoami — ripwned, an independent technical knowledge hub">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d1511'/%3E%3Crect x='3' y='11' width='7' height='2' fill='%231eff5a'/%3E%3C/svg%3E">
 <script>
@@ -30,7 +30,6 @@
   }
 </script>
 <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-sans-jp-400-kana.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* IBM Plex Mono, self-hosted latin subset (OFL, fonts/OFL.txt) */
   @font-face {
@@ -41,7 +40,8 @@
     src: url("fonts/ibm-plex-mono-400.woff2") format("woff2");
   }
   /* IBM Plex Sans JP (IBM's CJK face; no Plex Mono JP exists), subset to the
-     name's kana ふゆのりつ only — add glyphs here if the Japanese text changes */
+     kana ふゆのりつ only. No Japanese text on the page right now, so it is not
+     preloaded and never downloads; re-subset if Japanese text comes back */
   @font-face {
     font-family: "IBM Plex Sans JP";
     font-style: normal;
@@ -56,7 +56,7 @@
     color-scheme: dark;
 
     --bg:      #0d1511;
-    --prompt:  #42f58d;   /* coldstub@lab */
+    --prompt:  #42f58d;   /* ripwned@lab */
     --command: #e0ebe4;   /* what the user types */
     --output:  #c5d5cb;   /* ordinary output */
     --link:    #7fe8d4;   /* interactive */
@@ -64,6 +64,7 @@
     --error:   #f08080;
     --accent:  #1eff5a;   /* cursor, mode label */
     --border:  #263c30;
+    --dim:     #3a5244;   /* window-bar dots */
     --glow: 0 0 0.5em rgb(66 245 141 / 0.3);
 
     --font: "IBM Plex Mono", "JetBrains Mono", "Cascadia Code",
@@ -90,7 +91,7 @@
 
   ::selection { background: var(--link); color: var(--bg); }
 
-  .term { position: relative; z-index: 1; max-width: 46rem; }
+  .term { position: relative; z-index: 1; max-width: 54rem; }
   .term > *, .history > * { margin: 0; }
   .term > .out, .history > .out { margin-bottom: 1.2em; }
 
@@ -131,6 +132,28 @@
     cursor: pointer;
   }
   @media (hover: none) { .bar.stdin .eof { display: inline; } }
+
+  /* window bar (mockup): dots + title, mirrors the statusbar at the bottom */
+  .titlebar {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 2.75rem;
+    margin: calc(0.5rem - var(--pad-y)) 0 var(--pad-y);
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8em;
+  }
+  .titlebar .dots { display: flex; gap: 0.5em; }
+  .titlebar .dots i { width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--dim); }
+  .titlebar .title { white-space: nowrap; }
+
+  /* manifesto: running text, not columns */
+  .manifesto { max-width: 86ch; }
+  .manifesto p { margin: 0 0 0.5em; }
+  .manifesto p:last-child { margin-bottom: 0; }
 
   /* hint: keyboard vs touch */
   .hint-touch { display: none; }
@@ -208,31 +231,45 @@
 </style>
 </head>
 <body>
+<header class="titlebar" aria-hidden="true">
+  <span class="dots"><i></i><i></i><i></i></span>
+  <span class="title">ripwned.link — brain</span>
+</header>
+
 <main class="term">
-  <p class="step"><span class="ps">coldstub@lab<span class="path">:~$</span></span> <span class="cmd">whoami</span></p>
+  <p class="step"><span class="ps">ripwned@lab<span class="path">:~$</span></span> <span class="cmd">whoami</span></p>
   <p class="out step" id="whoami">
-    <span lang="ja">ふゆの りつ</span> / Fuyuno Ritsu<br>
-    <span class="muted">reverse engineer · security researcher</span>
+    ripwned<br>
+    <span class="muted">an independent technical knowledge hub.</span><br>
+    <span class="muted">reverse engineering · systems · security</span>
   </p>
 
-  <p class="step"><span class="ps">coldstub@lab<span class="path">:~$</span></span> <span class="cmd">cat links.txt</span></p>
+  <p class="step"><span class="ps">ripwned@lab<span class="path">:~$</span></span> <span class="cmd">cat manifesto.txt</span></p>
+  <div class="out step manifesto" id="manifesto">
+    <p>We push beyond the limits of our own technical abilities and understanding, driven by curiosity and a relentless desire to learn.</p>
+    <p>We reverse, build, break, and document — not merely to make things work, but to understand why they work.</p>
+    <p>Knowledge is meant to be explored, tested, and shared.</p>
+    <p class="muted"><em>Hobbyists at heart, with the minds of writers and the hands of tinkerers.</em></p>
+    <p class="muted">Founded and maintained by <a href="https://t.me/imwfso" rel="noopener">@coldstub</a>.</p>
+  </div>
+
+  <p class="step"><span class="ps">ripwned@lab<span class="path">:~$</span></span> <span class="cmd">cat links.txt</span></p>
   <ul class="out links">
-    <!-- plain-text columns: pad so descriptions start at column 17 -->
-    <li class="step"><span class="k">1  </span><a href="https://ripwned.rip/" data-key="1" rel="me noopener">[blog]</a><span class="desc">        writeups, notes · ripwned.rip</span></li>
-    <li class="step"><span class="k">2  </span><a href="https://github.com/coldstub" data-key="2" rel="me noopener">[github]</a><span class="desc">      code</span></li>
-    <li class="step"><span class="k">3  </span><a href="https://t.me/ripwned" data-key="3" rel="me noopener">[telegram]</a><span class="desc">    channel · ripwned</span></li>
-    <li class="step"><span class="k">4  </span><a href="https://soundcloud.com/ripbny" data-key="4" rel="me noopener">[soundcloud]</a><span class="desc">  ripbny</span></li>
-    <li class="step"><span class="k">5  </span><a href="https://discord.com/users/1574971631200243784" data-key="5" rel="me noopener">[discord]</a><span class="desc">     personal</span></li>
-    <li class="step"><span class="k">6  </span><a href="https://t.me/imwfso" data-key="6" rel="me noopener">[contact]</a><span class="desc">     telegram · @imwfso</span></li>
+    <!-- plain-text columns: pad so descriptions start at column 19 -->
+    <li class="step"><span class="k">1  </span><a href="https://ripwned.rip/" data-key="1" rel="me noopener">[research]</a><span class="desc">      writeups, notes · ripwned.rip</span></li>
+    <li class="step"><span class="k">2  </span><a href="https://github.com/coldstub" data-key="2" rel="me noopener">[github]</a><span class="desc">        source code, experiments</span></li>
+    <li class="step"><span class="k">3  </span><a href="https://t.me/ripwned" data-key="3" rel="me noopener">[telegram]</a><span class="desc">      updates, observations</span></li>
+    <li class="step"><span class="k">4  </span><a href="https://discord.com/users/1574971631200243784" data-key="4" rel="me noopener">[discord]</a><span class="desc">       community, discussions</span></li>
+    <li class="step"><span class="k">5  </span><a href="https://t.me/imwfso" data-key="5" rel="me noopener">[maintainer]</a><span class="desc">    @coldstub</span></li>
   </ul>
 
   <p class="out step muted">
-    <span class="hint-key"># press 1–6 to open · type help</span><span class="hint-touch"># tap a link</span>
+    <span class="hint-key"># press 1–5 to open · type help</span><span class="hint-touch"># tap a link</span>
   </p>
 
   <div class="history" id="history" aria-live="polite"></div>
 
-  <p class="step prompt-line"><span class="ps">coldstub@lab<span class="path">:~$</span> </span><span class="line" aria-hidden="true"><span class="b"></span><span class="cursor"> </span><span class="a"></span></span><input id="sh" type="text" aria-label="shell: type help for commands" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" hidden></p>
+  <p class="step prompt-line"><span class="ps">ripwned@lab<span class="path">:~$</span> </span><span class="line" aria-hidden="true"><span class="b"></span><span class="cursor"> </span><span class="a"></span></span><input id="sh" type="text" aria-label="shell: type help for commands" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" hidden></p>
 </main>
 
 <footer class="bar" aria-hidden="true">
@@ -351,6 +388,12 @@
 
   // files `cat` can read; each call returns fresh nodes
   const files = {
+    'manifesto.txt': () => {
+      const d = $('#manifesto').cloneNode(true);   // single source: the first screen
+      d.removeAttribute('id');
+      d.className = 'manifesto';
+      return d;
+    },
     'links.txt': () => {
       const ul = $('.links').cloneNode(true);   // single source: the first screen
       ul.className = 'links';
@@ -362,8 +405,8 @@
   const help = [
     ['help', 'this list'],
     ['ls', 'list links'],
-    ['cat [file]', 'print a file · cat links.txt; no file: echo input'],
-    ['open <name|n>', 'open a link · open blog, open 2'],
+    ['cat [file]', 'print a file · manifesto.txt, links.txt; no file: echo input'],
+    ['open <name|n>', 'open a link · open research, open 2'],
     ['whoami', 'who is this'],
     ['clear', 'clear the screen'],
   ];
