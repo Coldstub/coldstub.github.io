@@ -21,7 +21,7 @@
 ## Backlog — pick one per weekend, any order
 
 - [x] OG image (1200×630) for Telegram / Discord link previews — `og.png`, source `og.html`
-- [ ] custom domain (then update `og:url` / `og:image` in `index.html`)
+- [x] custom domain: ripwned.link (CNAME file; DNS on Cloudflare, DNS-only)
 - [x] background layer: ~~inline SVG geometry~~ → character art `art.webp` (neutral grayscale)
 - [x] fake shell input: `help` / `ls` / `open <name>`
 - [ ] Discord presence via Lanyard (user ID 1574971631200243784; account must join the Lanyard server)
