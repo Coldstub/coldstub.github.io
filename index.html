@@ -224,7 +224,9 @@
   }
   @media (max-width: 479px) {
     .bar .r { display: none; }
-    .links .desc { display: none; }
+    .links .pad { display: none; }
+    .links li { margin-bottom: 0.4em; }
+    .links .desc { display: block; padding-left: 3ch; white-space: normal; }   /* under the bracket, past the number */
     .cols .row { padding-left: 0; text-indent: 0; margin-bottom: 0.4em; }
     .cols .c { display: block; }
   }
@@ -255,12 +257,12 @@
 
   <p class="step"><span class="ps">ripwned@lab<span class="path">:~$</span></span> <span class="cmd">cat links.txt</span></p>
   <ul class="out links">
-    <!-- plain-text columns: pad so descriptions start at column 19 -->
-    <li class="step"><span class="k">1  </span><a href="https://ripwned.rip/" data-key="1" rel="me noopener">[research]</a><span class="desc">      writeups, notes · ripwned.rip</span></li>
-    <li class="step"><span class="k">2  </span><a href="https://github.com/coldstub" data-key="2" rel="me noopener">[github]</a><span class="desc">        source code, experiments</span></li>
-    <li class="step"><span class="k">3  </span><a href="https://t.me/ripwned" data-key="3" rel="me noopener">[telegram]</a><span class="desc">      updates, observations</span></li>
-    <li class="step"><span class="k">4  </span><a href="https://discord.com/users/1574971631200243784" data-key="4" rel="me noopener">[discord]</a><span class="desc">       community, discussions</span></li>
-    <li class="step"><span class="k">5  </span><a href="https://x.com/Coldstub" data-key="5" rel="me noopener">[maintainer]</a><span class="desc">    @coldstub · x.com</span></li>
+    <!-- plain-text columns: .pad spaces make descriptions start at column 19 (phones drop .pad and wrap .desc below) -->
+    <li class="step"><span class="k">1  </span><a href="https://ripwned.rip/" data-key="1" rel="me noopener">[research]</a><span class="pad">      </span><span class="desc">writeups, notes · ripwned.rip</span></li>
+    <li class="step"><span class="k">2  </span><a href="https://github.com/coldstub" data-key="2" rel="me noopener">[github]</a><span class="pad">        </span><span class="desc">source code, experiments</span></li>
+    <li class="step"><span class="k">3  </span><a href="https://t.me/ripwned" data-key="3" rel="me noopener">[telegram]</a><span class="pad">      </span><span class="desc">updates, observations</span></li>
+    <li class="step"><span class="k">4  </span><a href="https://discord.com/users/1574971631200243784" data-key="4" rel="me noopener">[discord]</a><span class="pad">       </span><span class="desc">community, discussions</span></li>
+    <li class="step"><span class="k">5  </span><a href="https://x.com/Coldstub" data-key="5" rel="me noopener">[maintainer]</a><span class="pad">    </span><span class="desc">@coldstub · x.com</span></li>
   </ul>
 
   <p class="out step muted">
