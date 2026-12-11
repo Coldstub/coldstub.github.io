@@ -10,11 +10,12 @@
 - 2026-12-08 — character art set aside: `.art` layer and `--art-opacity` removed from `index.html`, art removed from `og.html`, `og.png` re-rendered without it. `art.webp` stays in the repo, unreferenced. Blog is live at https://ripwned.rip. Resume: blog link.
 - 2026-12-08 — [blog] back as entry 1 → https://ripwned.rip/ ("writeups, notes · ripwned.rip"); other links renumbered 2–6; hint now "press 1–6"; help example is `open blog`; `[blog]` added to `og.html` and `og.png` re-rendered. Checked at 1280 and 320: columns aligned, `ls` lists blog, no horizontal scroll. Resume: backlog.
 - 2026-12-09 — page reworked from personal intro into the ripwned Brain: `ripwned@lab`, window bar "ripwned.link — brain", `whoami` = ripwned / knowledge hub, new `cat manifesto.txt` step (also a shell file), links = research · github · telegram · discord · maintainer (1–5; soundcloud dropped, [contact] → [maintainer] @coldstub → t.me/imwfso); OG image re-rendered. Intro now types 3 commands (~2.5 s to links). Resume: backlog.
+- 2026-12-10 — [maintainer] and the "Founded and maintained by @coldstub" link now → https://x.com/Coldstub (was t.me/imwfso); "— brain" dropped from `<title>`, window bar and `og.html`; `og.png` re-rendered. Resume: backlog.
 
 ## Now (MVP)
 
 - [x] add [blog] back once the blog is live (removed rather than left as a dead `#` link), then renumber the 1–N shortcuts and the hint text — https://ripwned.rip/, shortcuts 1–6
-- [x] fill real hrefs: github, telegram (t.me/ripwned), discord, maintainer (t.me/imwfso)
+- [x] fill real hrefs: github, telegram (t.me/ripwned), discord, maintainer (x.com/Coldstub)
 - [x] deploy to GitHub Pages — live at https://ripwned.link/
 - [x] test: phone on 4G, every link opens
 - [x] test: JS disabled, links still visible
